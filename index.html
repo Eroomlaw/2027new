@@ -332,7 +332,7 @@
     .oath-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lavender); margin-bottom: 6px; }
     .oath-headline { font-size: 25px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.28; margin-bottom: 14px; word-break: keep-all; }
     .oath-headline span { color: var(--sage); }
-    .oath-quote { padding: 18px; border-radius: 20px; background: rgba(255,255,255,0.94); font-size: 14.5px; line-height: 1.66; color: #3A3A3E; word-break: keep-all; }
+    .oath-quote { padding: 18px; border-radius: 20px; background: rgba(255,255,255,0.94); font-size: 14px; line-height: 1.72; color: #3A3A3E; word-break: keep-all; }
     .oath-quote strong { color: var(--ink); font-weight: 800; }
     .oath-sign { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--sage); text-align: right; }
 
@@ -342,20 +342,20 @@
     .oath-card--2 { --accent: var(--sage); --tint: rgba(92,141,126,0.16); --bg-pos: 100% 45%; --bg-hue: -42deg; }
     .oath-card--3 { --accent: var(--lavender); --tint: rgba(125,116,158,0.16); --bg-pos: 88% 78%; --bg-hue: 0deg; }
     .oath-card--4 { --accent: var(--coral); --tint: rgba(184,122,104,0.16); --bg-pos: 100% 95%; --bg-hue: 34deg; }
-    .oath-bg-typo { position: absolute; inset: 0; z-index: 0; background: url("타이포그래피.jpg") var(--bg-pos) / 155% auto no-repeat; opacity: 0; transform: translateX(22px) scale(1.04); filter: saturate(0.75) contrast(0.92) hue-rotate(var(--bg-hue)); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0.72) 78%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(90deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0.72) 78%, rgba(0,0,0,0.95) 100%); transition: opacity 1.1s ease, transform 1.25s ease; pointer-events: none; }
+    .oath-bg-typo { position: absolute; inset: 0; z-index: 0; background: url("타이포그래피.jpg") var(--bg-pos) / 155% auto no-repeat; opacity: 0; transform: translateX(22px) scale(1.04); filter: saturate(0.75) contrast(0.92) hue-rotate(var(--bg-hue)); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0.72) 78%, rgba(0,0,0,0.95) 100%); mask-image: linear-gradient(90deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0.72) 78%, rgba(0,0,0,0.95) 100%); transition: opacity 2.2s ease, transform 2.5s ease; pointer-events: none; }
     .oath-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(245,245,247,0.94) 0%, rgba(245,245,247,0.82) 56%, rgba(245,245,247,0.42) 100%); pointer-events: none; }
-    .oath-card::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 4px; z-index: 3; border-radius: 0 4px 4px 0; background: var(--accent); transform: scaleY(0.18); transform-origin: top; opacity: 0.35; transition: transform 0.9s ease, opacity 0.65s ease; }
+    .oath-card::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 4px; z-index: 3; border-radius: 0 4px 4px 0; background: var(--accent); transform: scaleY(0.18); transform-origin: top; opacity: 0.35; transition: transform 1.8s ease, opacity 1.3s ease; }
     .oath-sweep { position: absolute; top: 0; bottom: 0; left: -38%; width: 38%; z-index: 2; background: linear-gradient(90deg, transparent 0%, var(--tint) 50%, transparent 100%); opacity: 0; transform: skewX(-16deg); pointer-events: none; }
     .oath-card.is-active .oath-bg-typo { opacity: 0.34; transform: translateX(0) scale(1); }
     .oath-card.is-active::before { transform: scaleY(1); opacity: 1; }
-    .oath-card.is-active .oath-sweep { opacity: 1; animation: inkSweep 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .oath-card.is-active .oath-sweep { opacity: 1; animation: inkSweep 5.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes inkSweep { 0% { left: -38%; opacity: 0.85; } 100% { left: 118%; opacity: 0; } }
     .oath-content { position: relative; z-index: 3; }
     .oath-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .oath-num { font-size: 12.5px; font-weight: 800; color: var(--accent); }
     .oath-tag { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-    .oath-claim { font-size: 19.5px; font-weight: 800; line-height: 1.34; margin-bottom: 8px; opacity: 0.38; transform: translateX(-6px); transition: opacity 0.9s ease, transform 0.95s ease; word-break: keep-all; }
-    .oath-desc { font-size: 14.5px; line-height: 1.62; color: #3E3E42; opacity: 0.32; transform: translateY(6px); transition: opacity 1.05s ease 0.18s, transform 1.05s ease 0.18s; word-break: keep-all; }
+    .oath-claim { font-size: 19.5px; font-weight: 800; line-height: 1.34; margin-bottom: 8px; opacity: 0.38; transform: translateX(-6px); transition: opacity 1.9s ease, transform 2.0s ease; word-break: keep-all; }
+    .oath-desc { font-size: 14.5px; line-height: 1.62; color: #3E3E42; opacity: 0.32; transform: translateY(6px); transition: opacity 2.1s ease 0.35s, transform 2.1s ease 0.35s; word-break: keep-all; }
     .oath-card.is-active .oath-claim, .oath-card.is-active .oath-desc { opacity: 1; transform: translate(0, 0); }
 
     /* 5. Q&A TOP 3 */
@@ -639,7 +639,7 @@
         <div class="oath-hero">
           <div class="oath-portrait-wrap"><img src="장변.jpg" alt="대표변호사 장혜승" /></div>
           <div class="oath-eyebrow">E-Room Promise</div>
-          <h2 class="oath-headline">책임지는 사람이<br /><span>끝까지 지키는 약속</span></h2>
+          <h2 class="oath-headline"><span>이룸이 끝까지 지키는 약속</span></h2>
           <div class="oath-quote">
             스치듯 지나는 인연도 소중히 생각하겠습니다.<br />
             이룸과의 인연이 <strong>"참"</strong> 좋은 기억으로 간직될 수 있도록<br />
@@ -805,7 +805,7 @@
         obs.observe(card);
       }
 
-      // 3. 약속 카드 Ink-Sweep
+      // 3. 약속 카드 Ink-Sweep (모바일 중간 이상 상단 도달 시 싱크)
       const oathCards = document.querySelectorAll(".oath-card");
       if ("IntersectionObserver" in window) {
         const oObs = new IntersectionObserver((entries) => {
@@ -815,7 +815,7 @@
               oObs.unobserve(e.target);
             }
           });
-        }, { threshold: 0.45, rootMargin: "0px 0px -8% 0px" });
+        }, { threshold: 0.55, rootMargin: "-18% 0px -28% 0px" });
         oathCards.forEach((c) => oObs.observe(c));
       } else {
         oathCards.forEach((c) => c.classList.add("is-active"));
