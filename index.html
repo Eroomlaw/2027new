@@ -6,22 +6,39 @@
   <title>이룸 법률 사무소 | 2027 개인회생·무료 자격 진단</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
-  <!-- Meta Pixel & Formspree 설정 (실제 값으로 교체 후 사용) -->
+  <!-- Meta Pixel & Formspree 설정 (이룸 법률사무소 실제 운영 값) -->
   <script>
-    const META_PIXEL_ID = "YOUR_META_PIXEL_ID"; // 예: "1234567890123456"
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORMSPREE_ID"; // 실제 Formspree URL로 교체
+    const META_PIXEL_ID = "1881460773209539";
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xdeerkvn";
     const KAKAO_CHAT_URL = "https://pf.kakao.com/YOUR_CHANNEL_ID/chat"; // 실제 카카오톡 채널 채팅 URL로 교체
 
-    if (META_PIXEL_ID && !META_PIXEL_ID.startsWith("YOUR_")) {
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-      document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', META_PIXEL_ID);
-      fbq('track', 'PageView');
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = !0;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = !0;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+
+    fbq("init", META_PIXEL_ID);
+    fbq("track", "PageView");
+
+    function trackMetaEvent(eventName, params) {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", eventName, params || {});
+      }
     }
   </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1881460773209539&ev=PageView&noscript=1" /></noscript>
 
   <style>
     :root {
@@ -668,19 +685,23 @@
         </div>
       </section>
 
-      <!-- 6. 상담 폼 (Formspree + UTM/Meta 추적 + 카카오톡 요청 체크박스) -->
+      <!-- 6. 상담 폼 (Formspree + Gmail 알림 파싱용 필드 + UTM/Meta 추적 + 카카오톡 요청 체크박스) -->
       <section class="sec" id="consult-form" aria-label="무료 상담 신청">
         <div class="form-section">
           <div class="sec-eyebrow">FREE CONSULTATION</div>
           <h2 class="sec-headline" style="margin-bottom:16px;">내 채무, 얼마나 줄일 수 있을지<br /><span>무료로 확인해 보세요</span></h2>
 
           <form id="eroomForm" autocomplete="off">
+            <input type="hidden" name="_subject" value="[이룸 법률사무소] 2027 개인회생 상담 신청" />
             <input type="hidden" name="source_type" id="sourceTypeInput" value="2027_update" />
             <input type="hidden" name="utm_source" id="utmSource" />
             <input type="hidden" name="utm_medium" id="utmMedium" />
             <input type="hidden" name="utm_campaign" id="utmCampaign" />
             <input type="hidden" name="utm_content" id="utmContent" />
+            <input type="hidden" name="utm_term" id="utmTerm" />
+            <input type="hidden" name="fbclid" id="fbclidField" />
             <input type="hidden" name="ad_source" id="adSource" />
+            <input type="hidden" name="referrer" id="landingReferrer" />
             <input type="hidden" name="page_url" id="pageUrl" />
 
             <div class="form-group">
@@ -746,19 +767,34 @@
 
   <script>
     (() => {
-      // 1. URL 파라미터(UTM / ad_source / type) 저장
+      // 1. URL 파라미터(UTM / fbclid / ad_source / type) 수집 + sessionStorage 백업
       const params = new URLSearchParams(window.location.search);
-      const mapParam = (key, id) => {
+      const trackKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "ad_source", "type"];
+      trackKeys.forEach((k) => {
+        const val = params.get(k);
+        if (val) {
+          try { sessionStorage.setItem("eroom_" + k, val); } catch (e) {}
+        }
+      });
+      function getParam(k) {
+        const direct = params.get(k);
+        if (direct) return direct;
+        try { return sessionStorage.getItem("eroom_" + k) || ""; } catch (e) { return ""; }
+      }
+      const setVal = (id, v) => {
         const el = document.getElementById(id);
-        if (el) el.value = params.get(key) || "";
+        if (el) el.value = v;
       };
-      mapParam("utm_source", "utmSource");
-      mapParam("utm_medium", "utmMedium");
-      mapParam("utm_campaign", "utmCampaign");
-      mapParam("utm_content", "utmContent");
-      mapParam("ad_source", "adSource");
-      if (params.get("type")) document.getElementById("sourceTypeInput").value = params.get("type");
-      document.getElementById("pageUrl").value = window.location.href;
+      setVal("utmSource", getParam("utm_source"));
+      setVal("utmMedium", getParam("utm_medium"));
+      setVal("utmCampaign", getParam("utm_campaign"));
+      setVal("utmContent", getParam("utm_content"));
+      setVal("utmTerm", getParam("utm_term"));
+      setVal("fbclidField", getParam("fbclid"));
+      setVal("adSource", getParam("ad_source"));
+      if (getParam("type")) setVal("sourceTypeInput", getParam("type"));
+      setVal("landingReferrer", document.referrer || "(직접 유입 / 인앱 브라우저)");
+      setVal("pageUrl", window.location.href);
 
       const submitKakaoLink = document.getElementById("submitKakaoLink");
       if (submitKakaoLink) submitKakaoLink.href = KAKAO_CHAT_URL;
@@ -848,7 +884,7 @@
         pBtn.textContent = open ? "내용 보기" : "접기";
       });
 
-      // 6. Formspree 제출 + Meta Lead / Contact 이벤트
+      // 6. Formspree 제출 (Gmail 알림 연동) + Meta Lead / Contact 이벤트
       const form = document.getElementById("eroomForm");
       const submitBtn = document.getElementById("submitBtn");
       const submitMsg = document.getElementById("submitMsg");
@@ -864,25 +900,23 @@
         formData.set("kakao_request", wantsKakao ? "yes" : "no");
 
         try {
-          if (FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes("YOUR_FORMSPREE_ID")) {
-            const res = await fetch(FORMSPREE_ENDPOINT, {
-              method: "POST",
-              body: formData,
-              headers: { Accept: "application/json" }
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+          if (!res.ok) throw new Error("Formspree error");
+
+          trackMetaEvent("Lead", {
+            content_name: "이룸_개인회생_상담신청",
+            content_category: "개인회생_DB전환",
+            source_type: formData.get("source_type") || "2027_update",
+            kakao_request: wantsKakao ? "yes" : "no"
+          });
+          if (wantsKakao) {
+            trackMetaEvent("Contact", {
+              content_name: "이룸_카카오톡_상담요청_체크"
             });
-            if (!res.ok) throw new Error("Formspree error");
-          }
-          if (typeof window.fbq === "function") {
-            window.fbq("track", "Lead", {
-              content_name: "이룸_개인회생_상담신청",
-              source_type: formData.get("source_type") || "2027_update",
-              kakao_request: wantsKakao ? "yes" : "no"
-            });
-            if (wantsKakao) {
-              window.fbq("track", "Contact", {
-                content_name: "이룸_카카오톡_상담요청_체크"
-              });
-            }
           }
           if (wantsKakao && submitKakaoLink) {
             submitKakaoLink.style.display = "block";
